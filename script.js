@@ -91,3 +91,19 @@ bookForm.addEventListener('submit', (event) => {
   bookForm.reset();
   dialog.close();
 });
+
+
+const authorInput = document.getElementById("author");
+
+authorInput.addEventListener("input", () => {
+
+  authorInput.setCustomValidity("");
+  authorInput.checkValidity();
+});
+
+authorInput.addEventListener("invalid", () => {
+  
+  if (authorInput.value === "") {
+    authorInput.setCustomValidity("The author name must be filled!");
+  }
+});
